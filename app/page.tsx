@@ -69,7 +69,7 @@ const packages = [
   },
   {
     name: "Tienda en línea",
-    price: "6,000",
+    price: "6,500",
     fit: "Para vender tus productos por internet.",
     includes: ["8 páginas", "Hasta 50 productos", "Catálogo y pagos"],
     pages: [

@@ -24,7 +24,7 @@ function websitePrice(
 ) {
   const base =
     packageType === "ecommerce"
-      ? 6000
+      ? 6500
       : packageType === "complete"
         ? 4000
         : 2000;
@@ -197,7 +197,7 @@ export function PricingHome2() {
                       {[
                         ["basic", "Sitio básico", "$2,000"],
                         ["complete", "Sitio completo", "$4,000"],
-                        ["ecommerce", "Ecommerce", "$6,000"],
+                        ["ecommerce", "Ecommerce", "$6,500"],
                       ].map(([value, label, amount]) => (
                         <label
                           key={value}
