@@ -271,7 +271,7 @@ export const defaultCmsContent: CmsContent = {
           name: "Ecommerce",
           price: "Desde $6,500",
           features: [
-            "8 páginas para vender en línea",
+            "Hasta 8 páginas para vender en línea",
             "Catálogo editable de productos",
             "Carrito e integración de pago",
             "SEO básico para productos principales",
