@@ -31,7 +31,7 @@ Imagenes y publicaciones para mantener tus redes sociales.
 
 ### Ecommerce
 
-- 8 paginas
+- Hasta 8 paginas
 - Precio base: $6,500
 
 ### Optimizacion Web
