@@ -36,13 +36,20 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
 
-      - name: Disable local CMS file API for static export
-        run: rm -rf app/api
+      - name: Remove local-only API and admin panel from static export
+        run: rm -rf app/api app/admin
 
       - name: Build static export
         run: npm run build
         env:
           NEXT_STATIC_EXPORT: "true"
+
+      - name: Ensure admin panel is not published
+        run: |
+          if [ -e out/admin ]; then
+            echo "::error::out/admin exists; refusing to deploy the admin panel."
+            exit 1
+          fi
 
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6

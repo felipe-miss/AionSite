@@ -3,26 +3,37 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const rootDir = process.cwd();
-const apiDir = path.join(rootDir, "app", "api");
-const apiBackupDir = path.join(rootDir, "app", "__api_static_backup__");
 const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
 
-if (existsSync(apiBackupDir)) {
-  if (!existsSync(apiDir)) {
-    cpSync(apiBackupDir, apiDir, { recursive: true });
-  }
+// Local-only parts of the app that must never reach the static export
+// published to Hostinger: the file-based API and the admin panel.
+// Backup folders start with "_" so the App Router treats them as private.
+const localOnlyDirs = [
+  { dir: path.join(rootDir, "app", "api"), backup: path.join(rootDir, "app", "__api_static_backup__") },
+  { dir: path.join(rootDir, "app", "admin"), backup: path.join(rootDir, "app", "__admin_static_backup__") },
+];
 
-  rmSync(apiBackupDir, { recursive: true, force: true });
+function restore({ dir, backup }) {
+  if (!existsSync(backup)) return;
+  if (!existsSync(dir)) {
+    cpSync(backup, dir, { recursive: true });
+  }
+  rmSync(backup, { recursive: true, force: true });
 }
 
-let apiMoved = false;
+// Recover from a previous run that was interrupted before restoring.
+localOnlyDirs.forEach(restore);
+
+const moved = [];
 let exitCode = 1;
 
 try {
-  if (existsSync(apiDir)) {
-    cpSync(apiDir, apiBackupDir, { recursive: true });
-    rmSync(apiDir, { recursive: true, force: true });
-    apiMoved = true;
+  for (const entry of localOnlyDirs) {
+    if (existsSync(entry.dir)) {
+      cpSync(entry.dir, entry.backup, { recursive: true });
+      rmSync(entry.dir, { recursive: true, force: true });
+      moved.push(entry);
+    }
   }
 
   const result = spawnSync(npmCommand, ["run", "build"], {
@@ -43,11 +54,13 @@ try {
     const routes = spawnSync(process.execPath, [path.join(rootDir, "node_modules", "tsx", "dist", "cli.mjs"), "scripts/apply-page-routes.ts"], { stdio: "inherit" });
     exitCode = routes.status ?? 1;
   }
-} finally {
-  if (apiMoved && existsSync(apiBackupDir)) {
-    cpSync(apiBackupDir, apiDir, { recursive: true });
-    rmSync(apiBackupDir, { recursive: true, force: true });
+
+  if (exitCode === 0 && existsSync(path.join(rootDir, "out", "admin"))) {
+    console.error("build-static: out/admin exists after the static build; the admin panel must not be published.");
+    exitCode = 1;
   }
+} finally {
+  moved.forEach(restore);
 }
 
 process.exit(exitCode);
