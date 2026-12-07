@@ -1,3 +1,6 @@
+"use client";
+
+import { useId } from "react";
 import type { TextareaHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/src/lib/utils";
 
@@ -8,13 +11,15 @@ interface FormTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> 
   label: ReactNode;
 }
 
-export function FormTextarea({ label, className, ...props }: FormTextareaProps) {
+export function FormTextarea({ label, className, id, ...props }: FormTextareaProps) {
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-slate-400">
+      <label htmlFor={fieldId} className="mb-1.5 block text-xs font-medium text-slate-400">
         {label}
       </label>
-      <textarea className={cn(baseClass, className)} {...props} />
+      <textarea id={fieldId} className={cn(baseClass, className)} {...props} />
     </div>
   );
 }

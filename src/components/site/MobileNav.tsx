@@ -21,6 +21,17 @@ export function MobileNav({ links, quoteHref, whatsapp }: { links: NavLink[]; qu
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
+      if (e.key === "Tab") {
+        const lastLink = panelRef.current?.querySelectorAll<HTMLAnchorElement>("a[href]");
+        const last = lastLink?.[lastLink.length - 1];
+        if (e.shiftKey && (document.activeElement === buttonRef.current || document.activeElement === panelRef.current)) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          buttonRef.current?.focus();
+        }
+      }
     };
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";

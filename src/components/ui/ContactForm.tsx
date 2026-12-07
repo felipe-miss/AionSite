@@ -32,6 +32,7 @@ export function ContactForm({
   const [form, setForm] = useState({ name: "", email: "", phone: "", service: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const formRef = useRef<HTMLFormElement>(null);
+  const submissionPending = useRef(false);
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -46,15 +47,19 @@ export function ContactForm({
     };
   }, [reduced, status]);
 
+  const messageDetails = [
+    `Servicio de interés: ${form.service}`,
+    form.phone ? `Teléfono: ${form.phone}` : "",
+  ].filter(Boolean).join("\n");
+  const maxMessageLength = Math.max(0, 5000 - messageDetails.length - 2);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submissionPending.current) return;
+    submissionPending.current = true;
     setStatus("sending");
     try {
-      const details = [
-        `Servicio de interés: ${form.service}`,
-        form.phone ? `Teléfono: ${form.phone}` : "",
-      ].filter(Boolean).join("\n");
-      const messageWithPhone = `${form.message}\n\n${details}`;
+      const messageWithPhone = `${form.message}\n\n${messageDetails}`;
         
       const request = {
         method: "POST",
@@ -63,7 +68,8 @@ export function ContactForm({
       };
       const res = await fetch("/api/contact.php", request);
       
-      if (res.ok) {
+      const result = await res.json();
+      if (res.ok && result?.ok === true) {
         sendMetaCapiEvent("LeadSubmitted", { email: form.email, phone: form.phone });
         setStatus("sent");
         setForm({ name: "", email: "", phone: "", service: "", message: "" });
@@ -73,6 +79,8 @@ export function ContactForm({
       }
     } catch {
       setStatus("error");
+    } finally {
+      submissionPending.current = false;
     }
   };
 
@@ -86,6 +94,7 @@ export function ContactForm({
             required
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
+            maxLength={100}
             placeholder="Tu nombre"
           />
           <FormInput
@@ -103,6 +112,7 @@ export function ContactForm({
           required
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
+          maxLength={100}
           placeholder="Tu nombre"
         />
       )}
@@ -142,6 +152,7 @@ export function ContactForm({
         value={form.message}
         onChange={(e) => setForm({ ...form, message: e.target.value })}
         placeholder="¿En qué podemos ayudarte?"
+        maxLength={maxMessageLength}
         rows={showPhone ? 5 : 4}
       />
 

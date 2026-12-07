@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/src/components/ui/SiteLink";
 import { ArrowLeft, BookOpen, Clock, Send } from "lucide-react";
@@ -18,8 +18,12 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
+  const submissionPending = useRef(false);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submissionPending.current) return;
+    submissionPending.current = true;
     setStatus("sending");
     try {
       const request = {
@@ -28,7 +32,8 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
         body: JSON.stringify({ ...form, subject: `Blog: ${post.title}` }),
       };
       const res = await fetch("/api/contact.php", request);
-      if (res.ok) {
+      const result = await res.json();
+      if (res.ok && result?.ok === true) {
         setStatus("sent");
         setForm({ name: "", email: "", message: "" });
       } else {
@@ -36,6 +41,8 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
       }
     } catch {
       setStatus("error");
+    } finally {
+      submissionPending.current = false;
     }
   };
 
@@ -170,6 +177,7 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
                       required
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      maxLength={100}
                       placeholder="Tu nombre"
                     />
                     <FormInput
@@ -185,6 +193,7 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
                       required
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      maxLength={5000}
                       placeholder="¿En qué podemos ayudarte?"
                       rows={4}
                     />
