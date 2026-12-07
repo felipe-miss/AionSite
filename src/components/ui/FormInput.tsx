@@ -1,3 +1,6 @@
+"use client";
+
+import { useId } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/src/lib/utils";
 
@@ -8,13 +11,15 @@ interface FormInputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: ReactNode;
 }
 
-export function FormInput({ label, className, ...props }: FormInputProps) {
+export function FormInput({ label, className, id, ...props }: FormInputProps) {
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-slate-400">
+      <label htmlFor={fieldId} className="mb-1.5 block text-xs font-medium text-slate-400">
         {label}
       </label>
-      <input className={cn(baseClass, className)} {...props} />
+      <input id={fieldId} className={cn(baseClass, className)} {...props} />
     </div>
   );
 }
