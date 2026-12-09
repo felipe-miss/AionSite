@@ -59,10 +59,9 @@ El acceso administrativo utiliza un secreto del servidor y una cookie de ocho ho
 | Páginas `/admin/paginas/` | `PagesDashboard` cambia nombre interno, etiqueta, título y ruta; valida conflictos, conserva direcciones anteriores y permite exportar configuración. | Guardado autenticado sobre archivos. En desarrollo las rutas se resuelven mediante middleware; la exportación estática aplica rutas y redirecciones al compilar. No crea por sí sola una página de contenido nuevo. |
 | Demos `/admin/demos/` | Convierte solicitudes recibidas manualmente en instrucciones estructuradas para trabajar en Codex. | El operador pega el mensaje y copia o descarga el brief. La generación requiere el entorno y la habilidad de demos del operador; el sitio no ejecuta Codex. |
 | Configuración `/admin/settings/` | Presenta instrucciones para ampliar el CMS. | Es una guía; no contiene un formulario para configurar correo, cuentas, credenciales o integraciones. |
-| Empleos | Existen `JobsDashboard`, modelos, normalización, almacenamiento en archivos y navegador, y API administrativa. Incluyen herramientas de seguimiento y preparación de datos. | No hay `page.tsx` en `/admin/jobs/` ni entrada en la navegación actual. Es un módulo sin pantalla de ruta activa; no acredita búsqueda o envío automático de candidaturas. |
-| Prospectos | Existen `ProspectsDashboard`, edición y filtros de registros, modelos, respaldo en navegador y API administrativa. | No hay `page.tsx` en `/admin/prospectos/` ni entrada en la navegación actual. No equivale a un CRM conectado ni a prospección o mensajería automática. |
+| Prospectos y empleos | Ya no viven en este sitio. Se administran en **aionsite-leads** (CRM, búsqueda, seguimiento, vacantes y extensión de autollenado). | El SEO de los sitios se sigue en **Crawl-Site**. Este repositorio queda solo para la página oficial y su contenido. |
 
-Las APIs de contenido de Inicio, Conóceme, empleos y prospectos requieren autenticación incluso para leer. Las páginas públicas parten de contenido importado; el intento de recarga mediante API del CMS puede no estar disponible para un visitante sin sesión. No se garantiza actualización pública inmediata sin recompilar. Un respaldo del navegador tampoco equivale a guardar en el servidor o publicar.
+Las APIs de contenido de Inicio y Conóceme requieren autenticación incluso para leer. Las páginas públicas parten de contenido importado; el intento de recarga mediante API del CMS puede no estar disponible para un visitante sin sesión. No se garantiza actualización pública inmediata sin recompilar. Un respaldo del navegador tampoco equivale a guardar en el servidor o publicar.
 
 ## Operación local de Codex
 
@@ -90,7 +89,6 @@ Detalle de arquitectura y operación: [Panel Codex](docs/codex-ops/README.md). E
 | Validación de blog | Scripts de validación de borradores y artículos. | Archivos locales coherentes; no comprueban por sí solos posicionamiento, calidad editorial o publicación real. |
 | Preparación de demos | `scripts/stage-demo.mjs` exige evidencia de compilación y revisión en navegador; copia la salida aprobada a `public/demos/`, con modo de revisión previa. | Propuesta preparada por separado y archivos de verificación. No sobrescribe demos existentes ni despliega. El brief y los archivos internos no se copian como contenido público. |
 | Recursos sociales | Scripts de composición de imágenes y reels; herramienta de carga de archivos mediante transferencia al alojamiento. | Dependencias y recursos de cada script; para cargar, acceso privado al servidor y destino público correcto. No hay un planificador de redes conectado por estos scripts. |
-| Extensión de empleos | Proyecto auxiliar en `extensions/job-autofill/`. | Extensión de Chrome: necesita URL base y acceso autenticado a la API de empleos para sincronizar el perfil; rellena campos visibles compatibles, sin enviar formularios ni superar captchas. No es una función pública del sitio. |
 | Órbita | Proyecto independiente en `duelo-orbita/`, con motor, salas multijugador, pruebas y funciones de alojamiento propias. | Dependencias y despliegue separados. No se compila ni publica mediante los comandos de AionSite. Consultar su README para el flujo del juego. |
 
 ## Configuración necesaria, sin datos privados
@@ -134,7 +132,6 @@ node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 2666
 | SEO y analítica | `src/lib/metadata.ts`, componentes de esquemas y analítica, sitemaps y robots |
 | Administración | `src/components/admin/`, `app/admin/`, APIs de contenido y autenticación |
 | Correo y conversiones | Endpoints de `app/api/` y archivos PHP de `public/api/` |
-| Empleos y prospectos | `src/jobs/`, `src/prospects/`, componentes y APIs administrativas correspondientes |
 | Codex local | `src/lib/codex-ops/`, `scripts/codex-ops/`, panel y endpoints locales |
 
 Para añadir una sección al renderizador del CMS: definir su contrato, valores iniciales y normalización; registrarla; crear su componente y conectar los campos del editor. Si debe aparecer en el inicio actual, también hay que integrarla en `app/page.tsx`. No basta registrarla para que se inserte en una composición fijada en código.
@@ -183,7 +180,6 @@ Las pruebas de calendario, actividad, atribución y duración de Codex están en
 - Unificar el comportamiento de contacto entre el formulario compartido y el formulario de artículos: el respaldo PHP no existe en ambos recorridos.
 - Decidir si el inicio debe respetar orden y visibilidad del CMS; actualmente el renderizador alternativo y la portada siguen composiciones distintas.
 - Resolver cómo se actualiza el contenido público después de editarlo, considerando que las lecturas de las APIs CMS requieren autenticación y la exportación necesita recompilar.
-- Activar mediante rutas los módulos de empleos y prospectos si siguen formando parte del producto, o mantenerlos documentados como módulos sin pantalla activa.
 - Revisar la accesibilidad pública de la galería descrita como privada y la protección de administración en el alojamiento estático.
 - Unificar los inventarios de sitemaps y corregir el fragmento de la redirección de contacto para que alcance la sección actual.
 - Actualizar la plantilla histórica de configuración y contrastar dominio, enlaces y datos estructurados de las variantes antiguas antes de publicarlas.
@@ -201,6 +197,5 @@ La comprobación documental verifica referencias locales, comandos del manifiest
 - [Solicitud, preparación y publicación de demos](docs/demos-comerciales.md).
 - [Operación local de Codex](docs/codex-ops/README.md).
 - [WhatsApp Business MCP](mcp/README.md).
-- [Extensión de empleos](extensions/job-autofill/README.md).
 - [Juego Órbita](duelo-orbita/README.md).
 - [Seguimiento orgánico semanal](docs/organic-weekly-scorecard.md).
