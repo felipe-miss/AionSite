@@ -2,8 +2,10 @@ import { ArrowRight, Check, MessageCircleMore, MapPin } from "lucide-react";
 import { Container } from "@/src/components/ui/Container";
 import { LinkButton } from "@/src/components/ui/LinkButton";
 import { getWhatsAppLink } from "@/src/config/whatsapp";
+import { buildServiceSchema } from "@/src/lib/service-schema";
 
 export type LocalLandingConfig = {
+  path: string;
   eyebrow: string;
   title: string;
   description: string;
@@ -16,6 +18,7 @@ export type LocalLandingConfig = {
 
 export function LocalLandingPage({ config }: { config: LocalLandingConfig }) {
   const whatsappLink = getWhatsAppLink(config.whatsappMessage);
+  const serviceSchema = buildServiceSchema({ path: config.path, name: config.eyebrow, description: config.description });
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -28,6 +31,7 @@ export function LocalLandingPage({ config }: { config: LocalLandingConfig }) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <main className="min-h-screen bg-slate-950">
         <section className="relative overflow-hidden border-b border-white/10 py-20 md:py-28">

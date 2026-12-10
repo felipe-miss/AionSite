@@ -1,6 +1,7 @@
 import type { LocalLandingConfig } from "./LocalLandingPage";
 
 export const webDesignConfig: LocalLandingConfig = {
+  path: "/diseno-web-ciudad-del-carmen/",
   eyebrow: "Diseño web en Ciudad del Carmen",
   title: "Un sitio web que explica tu negocio y te ayuda a conseguir clientes.",
   description: "Diseño y desarrollo sitios web profesionales para negocios de Ciudad del Carmen que quieren verse confiables, recibir más consultas y dar seguimiento a cada oportunidad.",
@@ -16,6 +17,7 @@ export const webDesignConfig: LocalLandingConfig = {
 };
 
 export const ecommerceConfig: LocalLandingConfig = {
+  path: "/tiendas-online-ciudad-del-carmen/",
   eyebrow: "Tiendas online en Ciudad del Carmen",
   title: "Vende tus productos online con una tienda fácil de usar.",
   description: "Creamos tiendas online para negocios de Ciudad del Carmen que quieren mostrar su catálogo, recibir pedidos y convertir visitas en ventas.",
@@ -31,6 +33,7 @@ export const ecommerceConfig: LocalLandingConfig = {
 };
 
 export const seoMexicoConfig: LocalLandingConfig = {
+  path: "/seo-mexico/",
   eyebrow: "SEO para negocios en México",
   title: "Atrae más clientes desde Google con una estrategia SEO hecha para tu negocio.",
   description: "Mejoramos sitios y contenidos de negocios en México para aumentar su visibilidad en búsquedas relevantes, atraer visitas con intención y convertirlas en contactos.",

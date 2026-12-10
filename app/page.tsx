@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { homeServices } from "@/src/data/home-services";
+import { buildHomeServiceSchema } from "@/src/lib/home-service-schema";
 import Image from "next/image";
 import Link from "@/src/components/ui/SiteLink";
 import { initialCmsContent } from "@/src/cms/site-content";
@@ -27,28 +29,6 @@ const typeLabel: Record<string, string> = {
   "Custom code": "Código a medida",
 };
 
-const services = [
-  {
-    name: "Sitio web a medida",
-    text: "Diseño y código propios para tu negocio. Rápido, claro en móvil y fácil de actualizar después.",
-  },
-  {
-    name: "Tienda en línea",
-    text: "Catálogo, pagos e inventario con solo los módulos que vas a usar. Crece cuando tu negocio crezca.",
-  },
-  {
-    name: "SEO técnico",
-    text: "Estructura, metadatos y schema para que Google entienda tu sitio y te muestre cuando alguien busca lo que vendes.",
-  },
-  {
-    name: "Mantenimiento",
-    text: "Actualizaciones, respaldos, seguridad y mejoras cada mes. Tu sitio no se queda viejo después del lanzamiento.",
-  },
-  {
-    name: "Automatización e IA",
-    text: "Asistentes que responden a tus clientes y flujos que conectan tus herramientas para que dejes de copiar datos a mano.",
-  },
-];
 
 const packages = [
   {
@@ -127,6 +107,7 @@ export default function Home() {
 
   return (
     <div className="h3">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildHomeServiceSchema()).replace(/</g, "\\u003c") }} />
 
       <main>
         <section className="h3-hero" aria-labelledby="h3-title">
@@ -187,14 +168,14 @@ export default function Home() {
             Lo que puedo hacer por tu negocio
           </h2>
           <dl className="h3-services__list">
-            {services.map((s, i) => (
+            {homeServices.map((s, i) => (
               <div
                 key={s.name}
                 className="h3-services__row"
                 data-reveal="row"
                 style={{ ["--d" as string]: `${i * 70}ms` }}
               >
-                <dt>{s.name}</dt>
+                <dt><Link href={s.href} className="underline decoration-white/25 underline-offset-4 hover:decoration-current">{s.name}</Link></dt>
                 <dd>{s.text}</dd>
               </div>
             ))}
