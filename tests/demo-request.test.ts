@@ -51,3 +51,13 @@ test("invalid links and incomplete or oversized requests fail before handoff", (
   assert.throws(() => validateDemoRequest({ ...request, references: Array(6).fill("example.org").join("\n") }));
   assert.throws(() => parseDemoWhatsApp("Mensaje incompleto"));
 });
+
+
+test("trailing DNS dot cannot bypass local hostname validation", () => {
+  for (const url of ["http://localhost.", "https://printer.local.", "https://service.internal.", "https://PRINTER.LOCAL./path"]) {
+    assert.throws(() => normalizeDemoUrl(url), /dominio público/);
+    assert.throws(() => validateDemoRequest({ ...request, website: url }));
+    assert.throws(() => validateDemoRequest({ ...request, references: url }));
+  }
+  assert.equal(normalizeDemoUrl("https://example.com./path?ref=one#section"), "https://example.com./path?ref=one#section");
+});
