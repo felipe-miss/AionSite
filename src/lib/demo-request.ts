@@ -21,7 +21,7 @@ export function normalizeDemoUrl(value: string) {
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.port) {
     throw new Error("Usa enlaces públicos http o https, sin contraseñas ni puertos.");
   }
-  const host = url.hostname.toLowerCase();
+  const host = url.hostname.toLowerCase().replace(/\.$/, "");
   if (!host.includes('.') || host.endsWith('.local') || host.endsWith('.internal') || /^\d+\.\d+\.\d+\.\d+$/.test(host)) {
     throw new Error("Usa el dominio público del sitio web.");
   }

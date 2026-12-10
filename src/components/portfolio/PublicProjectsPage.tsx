@@ -93,7 +93,7 @@ export function PublicProjectsPage({
     setCurrentPage(boundedPage);
     window.requestAnimationFrame(() => {
       projectsSectionRef.current?.scrollIntoView({
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         block: "start",
       });
     });
