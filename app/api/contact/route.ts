@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { forwardContactToLeads } from "@/src/lib/leads/contact-form";
 import { recordContactFormLead } from "@/src/lib/whatsapp/store";
 
 const MAX_NAME = 100;
@@ -156,6 +157,13 @@ export async function POST(request: Request) {
   } catch {
     // Mail was accepted; an audit failure must not prompt a duplicate submission.
     console.error("Contact email accepted, but audit recording failed.");
+  }
+
+  try {
+    const page = typeof body.page === "string" && body.page.length <= 300 ? body.page : undefined;
+    await forwardContactToLeads({ name, email, message, ...(page !== undefined ? { page } : {}) });
+  } catch {
+    console.error("Contact email accepted, but leads forwarding failed.");
   }
 
   return NextResponse.json({ ok: true });
