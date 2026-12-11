@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ExternalLink, X } from "lucide-react";
 import type { PortfolioItem, PortfolioSectionData } from "@/src/cms/types";
+import { getWhatsAppLink } from "@/src/config/whatsapp";
 import { Badge } from "@/src/components/ui/Badge";
 import { LinkButton } from "@/src/components/ui/LinkButton";
 import { gsap, useGsapStagger } from "@/src/lib/animations";
@@ -109,6 +110,7 @@ function PortfolioModal({
             </div>
           ) : null}
 
+          <div className="flex flex-wrap gap-3">
           <LinkButton
             href={item.url}
             target="_blank"
@@ -120,6 +122,17 @@ function PortfolioModal({
             <ExternalLink size={15} />
             Ver sitio web
           </LinkButton>
+            <LinkButton
+              href={getWhatsAppLink(`Hola AionSite, vi el proyecto ${item.title} y quiero cotizar uno similar.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="secondary"
+              size="sm"
+              className="rounded-lg"
+            >
+              Cotizar un proyecto similar
+            </LinkButton>
+          </div>
         </div>
       </div>
     </div>
